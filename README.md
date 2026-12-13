@@ -1,21 +1,17 @@
-# Cast Away! — Fishing Game
+# Reel Rush — 60 Second Fishing
 
-A single-file HTML5 canvas fishing game. No build step, no external assets:
-open `index.html` in any modern browser and play.
+A single-file HTML5 canvas fishing game. No build step, no network calls:
+open `game/index.html` in any browser and play.
 
 ## How to play
 
-- You have **60 seconds**. Cast your line, wait for a bite, then reel like mad
-  before the fish escapes.
-- **CAST**: tap the CAST button, tap the water, or press Space. The hook sinks.
-- **Bite**: when a fish touches the hook it latches on — the banner tells you
-  which species bit.
-- **REEL**: tap REEL (or the water, or Space) again and again while a fish is
-  hooked. Each tap pulls the hook up and buys escape time. Get the fish to the
-  surface to catch it. Reel too slowly and it gets away.
-- Tap REEL while the hook is sinking with no bite to pull the empty hook back.
+- **Tap / click / Space** to cast your line.
+- Wait for a fish to bite — a red bobber marks your hook.
+- When it bites, **hold** to reel it in. The escape bar fills while the fish
+  fights: let go too long and it gets away.
+- You have **60 seconds**. Catch as many fish as you can.
 
-## Scoring
+## Fish
 
 | Fish | Points |
 | --- | --- |
@@ -24,23 +20,35 @@ open `index.html` in any modern browser and play.
 | Carp | 30 |
 | Octopus | 40 |
 | Goldfish | 50 |
-| Shark | 100 (rare, fast, escapes quickly) |
+| Shark | 100 |
 
-Best score is saved on the device (localStorage).
+The Shark is rare, fast and fights hardest — the screen edge flashes red
+while it is on the line.
 
-## Mobile
+## Features
 
-Touch-first: real `touchstart` handlers, `touch-action: none`, no-zoom viewport,
-large buttons, scrollable overlays, small-screen layout.
+- 60-second timer with end-of-game score and best-score saving
+  (localStorage, `reelrush-best`)
+- Catch log: every catch is listed live with its points, plus the day's
+  running total; the final screen shows the full log
+- Escape mechanic with a per-species escape rate and an on-screen
+  species + points hint while reeling
+- Particles and floating score popups on every catch
+- WebAudio sound effects with a mute toggle (button or `M`)
+- Depth gauge on the right edge shows how deep your hook is
+- Mobile friendly: touch controls with `passive:false`, `touch-action: none`,
+  no-pinch-zoom viewport, scrollable overlays and a small-screen layout
 
-## Sound
+## Layout
 
-WebAudio bleeps for cast / bite / catch / escape, with a Sound ON/OFF toggle.
-No audio files.
+- `game/index.html` — the whole game (HTML, CSS, JavaScript)
+- `main.ts` — hand-in program: copies `game/` and `screenshots/` to the
+  output directory and writes `dossier.json` (run with
+  `MAKEFUN_OUTPUT_DIR=out node main.ts`)
+- `vendor/makefun-game.ts` — the kit's dossier library, copied unchanged
+- `screenshots/` — 3 real renders of the game in a browser
+- `test-fishing.js` — headless smoke test, run with `node test-fishing.js`
 
-## Self-test
+## License
 
-`node test-fishing.js` runs a 16-point headless smoke test (start, cast, bite,
-reel, catch, timer expiry, game over, play again, mute, no external references,
-6 species, touch handling, viewport) against the game through its `window.__fish`
-test hook.
+MIT — see `LICENSE`.
